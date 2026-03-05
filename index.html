@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventim Premium Meet & Greet - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-star"></i>
+                <span>Eventim Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="vip-membership.html">VIP Membership</a></li>
+                <li><a href="booking.html">Book Meet & Greet</a></li>
+                <li><a href="#" onclick="openChat()">Chat Support</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Eventim Premium Meet & Greet</h1>
+            <p>Experience unforgettable moments with your favorite celebrities</p>
+            <div class="hero-buttons">
+                <a href="vip-membership.html" class="btn btn-primary">Get VIP Card</a>
+                <a href="booking.html" class="btn btn-secondary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose Eventim Premium?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-crown"></i>
+                    <h3>VIP Access</h3>
+                    <p>Exclusive access to premium events and celebrity meet & greets</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Priority Booking</h3>
+                    <p>Skip the line with priority booking for all events</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our AI chatbot is always ready to assist you</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Exclusive Perks</h3>
+                    <p>Special discounts and exclusive merchandise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Celebrities Section -->
+    <section class="celebrities">
+        <div class="container">
+            <h2>Featured Celebrities</h2>
+            <div class="celebrity-grid">
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Music Artists</h3>
+                    <p>Meet your favorite singers and musicians</p>
+                </div>
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Actors & Actresses</h3>
+                    <p>Connect with Hollywood stars</p>
+                </div>
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Influencers</h3>
+                    <p>Meet social media personalities</p>
+                </div>
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Athletes</h3>
+                    <p>Interact with sports legends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Bot -->
+    <div id="chatbot" class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Eventim Assistant</h3>
+            <button onclick="closeChat()" class="close-chat">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! Welcome to Eventim Premium Meet & Greet. How can I help you today? 😊
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Eventim Premium Meet & Greet. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

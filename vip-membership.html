@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Membership - Eventim Premium Meet & Greet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pricing-section {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .pricing-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #667eea;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li i {
+            color: #28a745;
+        }
+
+        .purchase-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .purchase-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .vip-benefits {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vip-benefits h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h3 {
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-star"></i>
+                <span>Eventim Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vip-membership.html" class="active">VIP Membership</a></li>
+                <li><a href="booking.html">Book Meet & Greet</a></li>
+                <li><a href="#" onclick="openChat()">Chat Support</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <h2>Choose Your VIP Plan</h2>
+        <div class="pricing-grid">
+            <!-- Silver Plan -->
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3 class="plan-name">Silver VIP</h3>
+                    <div class="plan-price">$99<span>/month</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Priority booking for 1 event/month</li>
+                    <li><i class="fas fa-check-circle"></i> Exclusive merchandise discounts</li>
+                    <li><i class="fas fa-check-circle"></i> Access to member-only content</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 Chat support</li>
+                    <li><i class="fas fa-times-circle" style="color: #ccc;"></i> Backstage access</li>
+                    <li><i class="fas fa-times-circle" style="color: #ccc;"></i> Free cancellation</li>
+                </ul>
+                <button class="purchase-btn" onclick="openPurchaseModal('Silver VIP', 99)">Purchase Now</button>
+            </div>
+
+            <!-- Gold Plan (Featured) -->
+            <div class="pricing-card featured">
+                <div class="badge">POPULAR</div>
+                <div class="pricing-header">
+                    <h3 class="plan-name">Gold VIP</h3>
+                    <div class="plan-price">$199<span>/month</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Priority booking for 3 events/month</li>
+                    <li><i class="fas fa-check-circle"></i> 20% merchandise discount</li>
+                    <li><i class="fas fa-check-circle"></i> Access to member-only content</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 Priority chat support</li>
+                    <li><i class="fas fa-check-circle"></i> Backstage access (limited)</li>
+                    <li><i class="fas fa-check-circle"></i> Free cancellation up to 24hrs</li>
+                </ul>
+                <button class="purchase-btn" onclick="openPurchaseModal('Gold VIP', 199)">Purchase Now</button>
+            </div>
+
+            <!-- Platinum Plan -->
+            <div class="pricing-card">
+                <div class="badge">PREMIUM</div>
+                <div class="pricing-header">
+                    <h3 class="plan-name">Platinum VIP</h3>
+                    <div class="plan-price">$999<span>/year</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Unlimited priority booking</li>
+                    <li><i class="fas fa-check-circle"></i> 30% merchandise discount</li>
+                    <li><i class="fas fa-check-circle"></i> VIP lounge access</li>
+                    <li><i class="fas fa-check-circle"></i> Dedicated concierge service</li>
+                    <li><i class="fas fa-check-circle"></i> Full backstage access</li>
+                    <li><i class="fas fa-check-circle"></i> Free cancellation anytime</li>
+                </ul>
+                <button class="purchase-btn" onclick="openPurchaseModal('Platinum VIP', 999)">Purchase Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Benefits Section -->
+    <section class="vip-benefits">
+        <h2>VIP Member Benefits</h2>
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Priority Booking</h3>
+                    <p>Skip the line and get first access to book meet & greet sessions with your favorite celebrities before anyone else.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Exclusive Merchandise</h3>
+                    <p>Get special discounts on exclusive merchandise, signed memorabilia, and limited edition items.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>VIP Events</h3>
+                    <p>Access to exclusive VIP-only events, private parties, and special celebrity appearances.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Dedicated Support</h3>
+                    <p>24/7 priority customer support to assist you with any requests or questions.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Photo Opportunities</h3>
+                    <p>Professional photo opportunities with celebrities and exclusive behind-the-scenes content.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Flexible Cancellation</h3>
+                    <p>Free cancellation and rescheduling options depending on your membership tier.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: #667eea;">Complete Your Purchase</h2>
+            <form id="purchaseForm" onsubmit="handlePurchase(event)">
+                <div class="form-group">
+                    <label>Selected Plan</label>
+                    <input type="text" id="selectedPlan" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select required>
+                        <option value="">Select payment method</option>
+                        <option value="credit">Credit Card</option>
+                        <option value="debit">Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+                <button type="submit" class="purchase-btn">Complete Purchase</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Bot -->
+    <div id="chatbot" class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Eventim Assistant</h3>
+            <button onclick="closeChat()" class="close-chat">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! Welcome to Eventim Premium Meet & Greet. How can I help you today? 😊
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Eventim Premium Meet & Greet. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function openPurchaseModal(planName, price) {
+            document.getElementById('selectedPlan').value = `${planName} - $${price}`;
+            document.getElementById('purchaseModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+
+        function handlePurchase(event) {
+            event.preventDefault();
+            alert('Thank you for your purchase! 🎉 Your VIP membership will be activated shortly. You will receive a confirmation email with your membership details.');
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('purchaseModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

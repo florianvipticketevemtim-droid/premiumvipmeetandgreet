@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Meet & Greet - Eventim Premium Meet & Greet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .booking-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .booking-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .booking-form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .celebrity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .celebrity-option {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .celebrity-option:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .celebrity-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .celebrity-option i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover {
+            border-color: #667eea;
+        }
+
+        .time-slot.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .time-slot.unavailable {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f8f9fa;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: space-between;
+        }
+
+        .btn-back,
+        .btn-next,
+        .btn-submit {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-back {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active,
+        .progress-step.completed {
+            background: #667eea;
+        }
+
+        .progress-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-star"></i>
+                <span>Eventim Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vip-membership.html">VIP Membership</a></li>
+                <li><a href="booking.html" class="active">Book Meet & Greet</a></li>
+                <li><a href="#" onclick="openChat()">Chat Support</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <h2>Book Your Meet & Greet Experience</h2>
+        <div class="booking-form-container">
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-step active" id="step1Indicator">
+                    1
+                    <span class="progress-label">Select Celebrity</span>
+                </div>
+                <div class="progress-step" id="step2Indicator">
+                    2
+                    <span class="progress-label">Date & Time</span>
+                </div>
+                <div class="progress-step" id="step3Indicator">
+                    3
+                    <span class="progress-label">Your Details</span>
+                </div>
+                <div class="progress-step" id="step4Indicator">
+                    4
+                    <span class="progress-label">Confirmation</span>
+                </div>
+            </div>
+
+            <form id="bookingForm" onsubmit="return false;">
+                <!-- Step 1: Select Celebrity -->
+                <div class="form-step active" id="step1">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">Step 1: Choose Your Celebrity</h3>
+                    <div class="celebrity-grid">
+                        <div class="celebrity-option" onclick="selectCelebrity(this, 'Music Artist')">
+                            <i class="fas fa-microphone"></i>
+                            <h4>Music Artist</h4>
+                            <p>From $150</p>
+                        </div>
+                        <div class="celebrity-option" onclick="selectCelebrity(this, 'Actor')">
+                            <i class="fas fa-film"></i>
+                            <h4>Actor/Actress</h4>
+                            <p>From $200</p>
+                        </div>
+                        <div class="celebrity-option" onclick="selectCelebrity(this, 'Influencer')">
+                            <i class="fas fa-camera"></i>
+                            <h4>Influencer</h4>
+                            <p>From $100</p>
+                        </div>
+                        <div class="celebrity-option" onclick="selectCelebrity(this, 'Athlete')">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Athlete</h4>
+                            <p>From $180</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedCelebrity" required>
+                    <div class="btn-group" style="justify-content: flex-end;">
+                        <button class="btn-next" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Date & Time -->
+                <div class="form-step" id="step2">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">Step 2: Select Date & Time</h3>
+                    <div class="form-group">
+                        <label>Select Date</label>
+                        <input type="date" id="bookingDate" required onchange="loadTimeSlots()">
+                    </div>
+                    <div class="form-group">
+                        <label>Available Time Slots</label>
+                        <div class="time-slot-grid" id="timeSlotGrid">
+                            <div class="time-slot" onclick="selectTimeSlot(this, '10:00 AM')">10:00 AM</div>
+                            <div class="time-slot" onclick="selectTimeSlot(this, '11:00 AM')">11:00 AM</div>
+                            <div class="time-slot" onclick="selectTimeSlot(this, '12:00 PM')">12:00 PM</div>
+                            <div class="time-slot" onclick="selectTimeSlot(this, '2:00 PM')">2:00 PM</div>
+                            <div class="time-slot" onclick="selectTimeSlot(this, '3:00 PM')">3:00 PM</div>
+                            <div class="time-slot" onclick="selectTimeSlot(this, '4:00 PM')">4:00 PM</div>
+                            <div class="time-slot unavailable">5:00 PM</div>
+                            <div class="time-slot unavailable">6:00 PM</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedTimeSlot" required>
+                    <div class="btn-group">
+                        <button class="btn-back" onclick="previousStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-next" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Personal Details -->
+                <div class="form-step" id="step3">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">Step 3: Your Details</h3>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>VIP Membership ID (Optional)</label>
+                        <input type="text" id="vipId" placeholder="Enter VIP ID if you have one">
+                    </div>
+                    <div class="form-group">
+                        <label>Special Requests</label>
+                        <textarea id="specialRequests" rows="4" placeholder="Any special requirements or requests?"></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-back" onclick="previousStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-next" onclick="nextStep(4)">Review Booking <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="form-step" id="step4">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">Review Your Booking</h3>
+                    <div class="summary-box">
+                        <div class="summary-item">
+                            <span>Celebrity:</span>
+                            <span id="summaryCelebrity">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Date:</span>
+                            <span id="summaryDate">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Time:</span>
+                            <span id="summaryTime">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Name:</span>
+                            <span id="summaryName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Email:</span>
+                            <span id="summaryEmail">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Phone:</span>
+                            <span id="summaryPhone">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total Price:</span>
+                            <span id="summaryPrice">-</span>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-back" onclick="previousStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-submit" onclick="submitBooking()">Confirm Booking <i class="fas fa-check-circle"></i></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Chat Bot -->
+    <div id="chatbot" class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Eventim Assistant</h3>
+            <button onclick="closeChat()" class="close-chat">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! Welcome to Eventim Premium Meet & Greet. How can I help you today? 😊
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Eventim Premium Meet & Greet. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let currentStep = 1;
+        let bookingData = {};
+
+        function selectCelebrity(element, celebrity) {
+            document.querySelectorAll('.celebrity-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedCelebrity').value = celebrity;
+            bookingData.celebrity = celebrity;
+        }
+
+        function selectTimeSlot(element, time) {
+            if (element.classList.contains('unavailable')) return;
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedTimeSlot').value = time;
+            bookingData.timeSlot = time;
+        }
+
+        function nextStep(step) {
+            // Validate current step
+            if (currentStep === 1 && !document.getElementById('selectedCelebrity').value) {
+                alert('Please select a celebrity first!');
+                return;
+            }
+            if (currentStep === 2 && (!document.getElementById('bookingDate').value || !document.getElementById('selectedTimeSlot').value)) {
+                alert('Please select both date and time slot!');
+                return;
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(el => el.classList.remove('active'));
+
+            // Show next step
+            document.getElementById(`step${step}`).classList.add('active');
+            document.getElementById(`step${step}Indicator`).classList.add('active');
+
+            // Mark previous steps as completed
+            for (let i = 1; i < step; i++) {
+                document.getElementById(`step${i}Indicator`).classList.add('completed');
+            }
+
+            currentStep = step;
+
+            if (step === 4) {
+                updateSummary();
+            }
+        }
+
+        function previousStep(step) {
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(el => {
+                el.classList.remove('active');
+                if (parseInt(el.id.replace('step', '').replace('Indicator', '')) > step) {
+                    el.classList.remove('completed');
+                }
+            });
+
+            document.getElementById(`step${step}`).classList.add('active');
+            document.getElementById(`step${step}Indicator`).classList.add('active');
+            currentStep = step;
+        }
+
+        function loadTimeSlots() {
+            // This would normally fetch available slots from backend
+            console.log('Loading time slots for:', document.getElementById('bookingDate').value);
+        }
+
+        function updateSummary() {
+            bookingData.name = document.getElementById('fullName').value;
+            bookingData.email = document.getElementById('email').value;
+            bookingData.phone = document.getElementById('phone').value;
+            bookingData.vipId = document.getElementById('vipId').value;
+
+            document.getElementById('summaryCelebrity').textContent = bookingData.celebrity || '-';
+            document.getElementById('summaryDate').textContent = document.getElementById('bookingDate').value || '-';
+            document.getElementById('summaryTime').textContent = bookingData.timeSlot || '-';
+            document.getElementById('summaryName').textContent = bookingData.name || '-';
+            document.getElementById('summaryEmail').textContent = bookingData.email || '-';
+            document.getElementById('summaryPhone').textContent = bookingData.phone || '-';
+            
+            // Calculate price based on celebrity
+            let price = 0;
+            if (bookingData.celebrity === 'Music Artist') price = 150;
+            else if (bookingData.celebrity === 'Actor') price = 200;
+            else if (bookingData.celebrity === 'Influencer') price = 100;
+            else if (bookingData.celebrity === 'Athlete') price = 180;
+            
+            document.getElementById('summaryPrice').textContent = `$${price}`;
+        }
+
+        function submitBooking() {
+            const confirmationNumber = 'EVT' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            alert(`🎉 Booking Confirmed!\n\nConfirmation Number: ${confirmationNumber}\n\nThank you for booking with Eventim Premium Meet & Greet! You will receive a confirmation email shortly.`);
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            currentStep = 1;
+            previousStep(1);
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').setAttribute('min', today);
+    </script>
+</body>
+</html>

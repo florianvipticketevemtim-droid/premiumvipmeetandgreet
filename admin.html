@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • Eventim Premium Meet and Greet</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .admin-wrap { max-width: 1100px; margin: 18px auto; padding: 0 18px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th, .table td { border-bottom: 1px solid #233057; padding: 10px; text-align: left; }
+    .actions { display: flex; gap: 6px; }
+    .note { width: 100%; max-width: 220px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">EP</div>
+      <div class="brand-text">
+        <h1>Eventim Premium</h1>
+        <p>Admin</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Back to site</a>
+    </nav>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <h2>Bookings Review</h2>
+      <small class="muted">Local-only demo. Replace with a backend in production.</small>
+    </div>
+
+    <div style="overflow:auto">
+      <table class="table" id="bookingsTable">
+        <thead>
+          <tr>
+            <th>Fan</th>
+            <th>Email</th>
+            <th>Celebrity</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Note</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:24px">VIP Orders</h2>
+    <div style="overflow:auto">
+      <table class="table" id="ordersTable">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:24px">Send Payment Instructions</h2>
+    <div class="admin-send">
+      <form id="sendInstrForm" class="booking-form">
+        <div class="grid">
+          <label>
+            <span>Customer Email</span>
+            <input name="email" type="email" placeholder="customer@example.com" required />
+          </label>
+          <label>
+            <span>Plan/Item</span>
+            <input name="plan" type="text" placeholder="Gold VIP" required />
+          </label>
+          <label>
+            <span>Amount (USD)</span>
+            <input name="amount" type="number" min="1" step="1" placeholder="99" required />
+          </label>
+          <label>
+            <span>Method</span>
+            <select name="method" required>
+              <option value="" disabled selected>Select method</option>
+              <option value="bank">Bank Transfer</option>
+              <option value="paypal">PayPal</option>
+              <option value="bitcoin">Bitcoin</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Send Instructions</button>
+          <small class="muted">Note: Email requires SMTP_* variables configured in backend .env</small>
+        </div>
+      </form>
+    </div>
+
+    <section style="margin-top:24px" class="faq">
+      <details>
+        <summary>How to secure this admin page?</summary>
+        <p>Implement proper authentication and a server-side API. In this demo, data is stored in localStorage and this page is public.</p>
+      </details>
+      <details>
+        <summary>How to persist data across devices?</summary>
+        <p>Replace localStorage with a backend database and expose REST endpoints to create/read/update bookings and orders.</p>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const storage = {
+      get(k, f){ try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } },
+      set(k, v){ localStorage.setItem(k, JSON.stringify(v)); },
+    };
+
+    function getToken(){ return storage.get('ep_admin_token', ''); }
+    function requireAuth(){ if (!getToken()) window.location.href = 'admin-login.html'; }
+
+    async function api(path, opts={}){
+      const token = getToken();
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers||{}) };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+      let data = null; try { data = await res.json(); } catch {}
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) { localStorage.removeItem('ep_admin_token'); window.location.href = 'admin-login.html'; return; }
+        const msg = (data && (data.error || data.message)) || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    requireAuth();
+
+    const bookingsTbody = document.querySelector('#bookingsTable tbody');
+    const ordersTbody = document.querySelector('#ordersTable tbody');
+    const sendForm = document.getElementById('sendInstrForm');
+
+    if (bookingsTbody) {
+      bookingsTbody.addEventListener('click', (e) => {
+        const link = e.target.closest('.prefill-email');
+        if (!link) return;
+        e.preventDefault();
+        if (sendForm) {
+          sendForm.email.value = link.dataset.email;
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+      });
+    }
+
+    async function render() {
+      const [bookings, orders] = await Promise.all([
+        api('/bookings'),
+        api('/vip/orders')
+      ]);
+
+      bookingsTbody.innerHTML = bookings.map(b => `
+        <tr data-id="${b.id}">
+          <td>${b.name}</td>
+          <td><a href="#" class="prefill-email" data-email="${b.email}">${b.email}</a></td>
+          <td>${b.celebrity}</td>
+          <td>${b.date}</td>
+          <td>${b.time}</td>
+          <td><span class="badge ${b.status}">${b.status}</span></td>
+          <td><input class="note" type="text" value="${b.admin_note||''}" placeholder="Add note" /></td>
+          <td class="actions">
+            <button class="btn primary" data-act="approve">Approve</button>
+            <button class="btn outline" data-act="decline">Decline</button>
+            <button class="btn outline" data-act="save">Save Note</button>
+          </td>
+        </tr>
+      `).join('');
+
+      ordersTbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>${o.id}</td>
+          <td>${o.plan}</td>
+          <td>${o.amount}</td>
+          <td>${new Date(o.created_at).toLocaleString()}</td>
+          <td><span class="badge ${o.status==='paid'?'approved':'pending'}">${o.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    async function patchBooking(id, patch){
+      await api(`/bookings/${id}`, { method: 'PATCH', body: JSON.stringify(patch) });
+    }
+
+    bookingsTbody.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const tr = btn.closest('tr');
+      const id = tr.dataset.id;
+      const act = btn.dataset.act;
+      const note = tr.querySelector('.note').value;
+      if (act === 'approve') { await patchBooking(id, { status: 'approved', admin_note: note }); }
+      if (act === 'decline')  { await patchBooking(id, { status: 'declined', admin_note: note }); }
+      if (act === 'save')     { await patchBooking(id, { admin_note: note }); }
+      await render();
+    });
+
+    if (sendForm) {
+      sendForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(sendForm);
+        const payload = {
+          email: String(fd.get('email')||'').trim(),
+          plan: String(fd.get('plan')||'').trim(),
+          amount: Number(fd.get('amount')||0),
+          method: fd.get('method')
+        };
+        if (!payload.email || !payload.plan || !payload.amount || !payload.method) { alert('Please complete all fields.'); return; }
+        try {
+          const res = await api('/manual/send_instructions', { method: 'POST', body: JSON.stringify(payload) });
+          alert(res && res.ok ? 'Instructions sent.' : 'Sent attempt made. Check SMTP settings.');
+          sendForm.reset();
+        } catch (err) {
+          alert('Send failed: ' + err.message);
+        }
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
